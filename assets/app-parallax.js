@@ -33,7 +33,7 @@ export function mountPortfolio({
     phone: "+62 858-1740-8349",
     whatsappNumber: "6285817408349",
     email: "bnhedrahiqbal@gmail.com",
-    portfolioUrl: "hedrah12.github.io/bnhedrah.github.io",
+    portfolioUrl: "bnhedrah.github.io",
     manifestoHeadline: "I fix things. I build things. I create things.",
     manifestoStory: [
       "IT Support sejak 2019 di Universitas Asa Indonesia (DKI Jakarta) yang menangani infrastruktur operasional kampus, mulai dari puluhan PC laboratorium, printer, Smart TV, LED videotron, hingga jaringan MikroTik, OpenWrt, VLAN, VPN, dan Cloudflare Tunnel.",
@@ -49,7 +49,7 @@ export function mountPortfolio({
       email: "bnhedrahiqbal@gmail.com",
       whatsapp: "+62 858-1740-8349",
       linkedin: "https://www.linkedin.com/in/iqbal-maulana-it",
-      github: "https://github.com/hedrah12",
+      github: "https://github.com/bnhedrah",
     },
   };
 
