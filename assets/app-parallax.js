@@ -1740,20 +1740,14 @@ export function mountPortfolio({
   }
 
   /* --------------------------------------------------------------------------
-     Interactive Live-Demo Sticky Stage Canvas (Playable Demos for All 4 Projects!)
+     Project Sticky Stage Canvas (Real Screenshots & Technical Summary Cards)
      -------------------------------------------------------------------------- */
   function ProjectStageCanvas({ project, lang, onOpenCaseStudy }) {
     const stageRef = useRef(null);
     const [imgFailed, setImgFailed] = useState(false);
-    const [stageMode, setStageMode] = useState("screenshot");
-    const [spmiTab, setSpmiTab] = useState("FTI");
-    const [gpsMode, setGpsMode] = useState("valid");
-    const [aiPrompt, setAiPrompt] = useState("pmb");
-    const [netNode, setNetNode] = useState("mikrotik");
 
     useEffect(() => {
       setImgFailed(false);
-      setStageMode(project.image ? "screenshot" : "demo");
     }, [project.id, project.image]);
 
     const onPointerMove = (e) => {
@@ -1772,475 +1766,13 @@ export function mountPortfolio({
     };
 
     const title = lang === "en" ? project.titleEn : project.title;
+    const overview = lang === "en" ? project.overviewEn : project.overview;
+    const solution = lang === "en" ? project.solutionEn : project.solution;
     const impact = lang === "en" ? project.impactEn : project.impact;
     const badge = lang === "en" ? project.cvBadgeEn : project.cvBadge;
+    const availability =
+      lang === "en" ? project.availabilityEn : project.availability;
     const hasScreenshot = Boolean(project.image && !imgFailed);
-
-    const spmiStats = {
-      FTI: { pct: 98, doc: "24/24", status: lang === "en" ? "Verified" : "Terverifikasi" },
-      FEB: { pct: 94, doc: "22/24", status: lang === "en" ? "Audit Ready" : "Siap Audit" },
-      FH: { pct: 100, doc: "24/24", status: lang === "en" ? "Accredited" : "Lengkap" },
-    };
-
-    const aiDialogs = {
-      pmb: {
-        q: lang === "en" ? "When does admission open?" : "Kapan jadwal pendaftaran dibuka?",
-        a:
-          lang === "en"
-            ? "Official registration schedule & study programs are retrieved directly from Universitas Asa Indonesia records."
-            : "Jadwal pendaftaran & syarat program studi dijawab langsung dari basis data resmi Universitas Asa Indonesia.",
-      },
-      biaya: {
-        q: lang === "en" ? "How about tuition & scholarships?" : "Bagaimana info biaya & beasiswa?",
-        a:
-          lang === "en"
-            ? "Tuition structure and official campus scholarship schemes are presented accurately without external guesses."
-            : "Rincian biaya kuliah dan skema beasiswa resmi kampus ditampilkan sesuai dokumen institusi.",
-      },
-      guard: {
-        q: lang === "en" ? "Compare with another university?" : "Bandingkan dengan kampus lain?",
-        a:
-          lang === "en"
-            ? "Guardrail active: Assistant only answers topics grounded in Universitas Asa Indonesia official data."
-            : "Guardrail aktif: Asisten hanya menjawab informasi resmi seputar Universitas Asa Indonesia.",
-      },
-    };
-
-    const netNodeDetails = {
-      tunnel: "Cloudflare Tunnel • Zero-Trust HTTPS Remote Access",
-      mikrotik: "MikroTik RouterOS • QoS Bandwidth Shaping & VLAN Segregation",
-      lab: "Dozens of Lab PCs • Preventive Maintenance & Imaging",
-      wifi: "OpenWrt Wi-Fi • Campus Roaming & DHCP/DNS",
-      led: "Novastar LED Videotron • Color & Resolution Calibration",
-    };
-
-    const renderCenterpiece = () => {
-      if (project.id === "aplikasi-spmi") {
-        const cur = spmiStats[spmiTab];
-        return jsxs("div", {
-          className: "demo-browser my-auto",
-          children: [
-            jsxs("div", {
-              className:
-                "flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-white/[0.03]",
-              children: [
-                jsxs("div", {
-                  className: "flex items-center gap-1.5",
-                  children: [
-                    jsx("span", { className: "w-2 h-2 rounded-full bg-rose-400/70" }),
-                    jsx("span", { className: "w-2 h-2 rounded-full bg-amber-400/70" }),
-                    jsx("span", { className: "w-2 h-2 rounded-full bg-emerald-400/70" }),
-                  ],
-                }),
-                jsx("span", {
-                  className: "text-[10px] font-mono text-mono-400",
-                  children: "spmi.asaindo.ac.id/dashboard",
-                }),
-                jsx("span", {
-                  className: "text-[9px] font-mono text-emerald-400 font-bold",
-                  children: "● LIVE",
-                }),
-              ],
-            }),
-            jsxs("div", {
-              className: "p-5 space-y-4",
-              children: [
-                jsxs("div", {
-                  className: "flex items-center justify-between gap-2",
-                  children: [
-                    jsx("span", {
-                      className: "text-xs font-mono font-bold text-white",
-                      children:
-                        lang === "en" ? "Faculty Audit Status" : "Status Audit Fakultas",
-                    }),
-                    jsxs("div", {
-                      className: "flex items-center gap-1",
-                      children: ["FTI", "FEB", "FH"].map((f) =>
-                        jsx(
-                          "button",
-                          {
-                            onClick: (e) => {
-                              e.stopPropagation();
-                              setSpmiTab(f);
-                            },
-                            className: `px-2.5 py-0.5 rounded-full text-[10px] font-mono transition-colors ${
-                              spmiTab === f
-                                ? "bg-[#38BDF8] text-[#05070B] font-bold"
-                                : "bg-white/5 text-mono-400 hover:text-white"
-                            }`,
-                            children: f,
-                          },
-                          f
-                        )
-                      ),
-                    }),
-                  ],
-                }),
-                jsxs("div", {
-                  className: "grid grid-cols-3 gap-2.5",
-                  children: [
-                    [
-                      { k: lang === "en" ? "Score" : "Capaian", v: `${cur.pct}%` },
-                      { k: lang === "en" ? "Docs" : "Dokumen", v: cur.doc },
-                      { k: "Status", v: cur.status },
-                    ].map((cell, i) =>
-                      jsxs(
-                        "div",
-                        {
-                          className:
-                            "p-3 rounded-xl bg-white/[0.03] border border-white/10",
-                          children: [
-                            jsx("div", {
-                              className: "text-[10px] font-mono text-mono-400",
-                              children: cell.k,
-                            }),
-                            jsx("div", {
-                              className:
-                                "text-sm font-mono font-bold text-white mt-0.5",
-                              children: cell.v,
-                            }),
-                          ],
-                        },
-                        i
-                      )
-                    ),
-                  ],
-                }),
-                jsxs("div", {
-                  className: "space-y-1.5",
-                  children: [
-                    jsxs("div", {
-                      className:
-                        "flex justify-between text-[10px] font-mono text-mono-300",
-                      children: [
-                        jsx("span", {
-                          children:
-                            lang === "en"
-                              ? "REST API Sync (Laravel → React)"
-                              : "Sinkronisasi Audit (Laravel → React)",
-                        }),
-                        jsx("span", { children: `${cur.pct}%` }),
-                      ],
-                    }),
-                    jsx("div", {
-                      className: "h-2 rounded-full bg-white/10 overflow-hidden",
-                      children: jsx("div", {
-                        className:
-                          "h-full rounded-full bg-[#38BDF8] transition-all duration-300",
-                        style: { width: `${cur.pct}%` },
-                      }),
-                    }),
-                  ],
-                }),
-              ],
-            }),
-          ],
-        });
-      }
-
-      if (project.id === "aplikasi-absensi-mobile") {
-        const isValid = gpsMode === "valid";
-        return jsxs("div", {
-          className: "demo-phone my-auto space-y-3",
-          children: [
-            jsxs("div", {
-              className:
-                "flex items-center justify-between text-[9px] font-mono text-mono-400 px-1",
-              children: [
-                jsx("span", { children: "08:00 WIB" }),
-                jsx("span", {
-                  className: isValid ? "text-emerald-400" : "text-rose-400",
-                  children: isValid ? "GPS VALID" : "MOCK DETECTED",
-                }),
-              ],
-            }),
-            jsxs("div", {
-              className:
-                "relative h-28 rounded-2xl bg-black/50 border border-white/10 flex flex-col items-center justify-center overflow-hidden",
-              children: [
-                jsx("div", {
-                  className: `radar-ring absolute w-20 h-20 rounded-full border ${
-                    isValid ? "border-emerald-400/50" : "border-rose-500/30"
-                  }`,
-                }),
-                jsx("div", {
-                  className: `w-11 h-11 rounded-full border flex items-center justify-center ${
-                    isValid
-                      ? "bg-emerald-500/15 border-emerald-400/60 text-emerald-400"
-                      : "bg-rose-500/15 border-rose-500/30 text-rose-400"
-                  }`,
-                  children: isValid
-                    ? jsx(IconShieldCheck, { className: "w-5 h-5" })
-                    : jsx(IconAlertCircle, { className: "w-5 h-5" }),
-                }),
-                jsx("span", {
-                  className: `text-[10px] font-mono font-bold mt-2 ${
-                    isValid ? "text-emerald-400" : "text-rose-400"
-                  }`,
-                  children: isValid
-                    ? lang === "en"
-                      ? "Check-In < 3s • Verified"
-                      : "Check-In < 3 Detik • Sah"
-                    : lang === "en"
-                    ? "Fake GPS Blocked!"
-                    : "Fake GPS Ditolak!",
-                }),
-              ],
-            }),
-            jsxs("div", {
-              className: "grid grid-cols-2 gap-1.5 text-[10px] font-mono",
-              children: [
-                jsx("button", {
-                  onClick: (e) => {
-                    e.stopPropagation();
-                    setGpsMode("valid");
-                  },
-                  className: `py-1.5 rounded-lg border transition-colors ${
-                    isValid
-                      ? "bg-emerald-500/20 border-emerald-400 text-white font-bold"
-                      : "bg-white/5 border-white/10 text-mono-400"
-                  }`,
-                  children: lang === "en" ? "Test Valid" : "Uji Valid",
-                }),
-                jsx("button", {
-                  onClick: (e) => {
-                    e.stopPropagation();
-                    setGpsMode("fake");
-                  },
-                  className: `py-1.5 rounded-lg border transition-colors ${
-                    !isValid
-                      ? "bg-rose-500/15 border-rose-500/30 text-rose-400 font-bold"
-                      : "bg-white/5 border-white/10 text-mono-400"
-                  }`,
-                  children: "Fake GPS",
-                }),
-              ],
-            }),
-          ],
-        });
-      }
-
-      if (project.id === "website-aplikasi-internal") {
-        const dialog = aiDialogs[aiPrompt];
-        return jsxs("div", {
-          className: "demo-browser my-auto",
-          children: [
-            jsxs("div", {
-              className:
-                "flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-white/[0.03]",
-              children: [
-                jsx("span", {
-                  className: "text-[10px] font-mono text-mono-400",
-                  children: "ai.asaindo.ac.id",
-                }),
-                jsx("span", {
-                  className:
-                    "text-[9px] font-mono px-2 py-0.5 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-300",
-                  children: "3D AI Assistant",
-                }),
-              ],
-            }),
-            jsxs("div", {
-              className: "p-4 space-y-3.5",
-              children: [
-                jsxs("div", {
-                  className: "flex items-center gap-3.5",
-                  children: [
-                    jsx("div", {
-                      className:
-                        "avatar-3d-orb w-12 h-12 rounded-full bg-gradient-to-br from-[#38BDF8]/25 to-emerald-500/20 border border-white/25 flex items-center justify-center text-xs font-mono font-bold text-white shrink-0",
-                      children: "3D",
-                    }),
-                    jsxs("div", {
-                      children: [
-                        jsx("div", {
-                          className: "text-xs font-bold text-white",
-                          children:
-                            lang === "en"
-                              ? "Official Campus AI Avatar"
-                              : "Asisten AI Avatar 3D Kampus",
-                        }),
-                        jsx("div", {
-                          className: "text-[10px] font-mono text-emerald-400",
-                          children:
-                            lang === "en"
-                              ? "● Grounded in Official Campus Data"
-                              : "● Sumber Data Resmi Terbatas",
-                        }),
-                      ],
-                    }),
-                  ],
-                }),
-                jsxs("div", {
-                  className: "space-y-2 text-[11px]",
-                  children: [
-                    jsx("div", {
-                      className:
-                        "px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-mono-300 font-mono",
-                      children: `Q: ${dialog.q}`,
-                    }),
-                    jsx("div", {
-                      className:
-                        "px-3 py-2 rounded-xl bg-[#38BDF8]/15 border border-[#38BDF8]/40 text-white leading-relaxed",
-                      children: dialog.a,
-                    }),
-                  ],
-                }),
-                jsxs("div", {
-                  className: "flex flex-wrap gap-1.5 pt-1",
-                  children: [
-                    { id: "pmb", label: "PMB" },
-                    { id: "biaya", label: lang === "en" ? "Tuition" : "Biaya" },
-                    { id: "guard", label: "Guardrail" },
-                  ].map((chip) =>
-                    jsx(
-                      "button",
-                      {
-                        onClick: (e) => {
-                          e.stopPropagation();
-                          setAiPrompt(chip.id);
-                        },
-                        className: `px-2.5 py-1 rounded-full text-[10px] font-mono border transition-colors ${
-                          aiPrompt === chip.id
-                            ? "bg-white text-black border-white font-bold"
-                            : "bg-white/5 text-mono-400 border-white/10 hover:text-white"
-                        }`,
-                        children: chip.label,
-                      },
-                      chip.id
-                    )
-                  ),
-                }),
-              ],
-            }),
-          ],
-        });
-      }
-
-      // Project 04: Animated Network Topology Showcase
-      return jsxs("div", {
-        className: "demo-browser p-4 my-auto space-y-3",
-        children: [
-          jsxs("div", {
-            className: "flex items-center justify-between text-[10px] font-mono",
-            children: [
-              jsx("span", {
-                className: "text-[#38BDF8] font-bold uppercase",
-                children:
-                  lang === "en"
-                    ? "Interactive Topology"
-                    : "Topologi Jaringan Live",
-              }),
-              jsx("span", {
-                className: "text-emerald-400",
-                children: "● ~0% Downtime",
-              }),
-            ],
-          }),
-          jsxs("svg", {
-            viewBox: "0 0 320 96",
-            className: "w-full h-24",
-            children: [
-              jsx("line", {
-                x1: "90",
-                y1: "22",
-                x2: "230",
-                y2: "22",
-                stroke: "#38bdf8",
-                strokeWidth: "1.8",
-                className: "net-flow-line",
-              }),
-              jsx("line", {
-                x1: "230",
-                y1: "36",
-                x2: "56",
-                y2: "68",
-                stroke: "#60a5fa",
-                strokeWidth: "1.4",
-                className: "net-flow-line",
-              }),
-              jsx("line", {
-                x1: "230",
-                y1: "36",
-                x2: "160",
-                y2: "68",
-                stroke: "#34d399",
-                strokeWidth: "1.4",
-                className: "net-flow-line",
-              }),
-              jsx("line", {
-                x1: "230",
-                y1: "36",
-                x2: "264",
-                y2: "68",
-                stroke: "#38bdf8",
-                strokeWidth: "1.4",
-                className: "net-flow-line",
-              }),
-            ],
-          }),
-          jsxs("div", {
-            className: "grid grid-cols-2 gap-2 text-[10px] font-mono",
-            children: [
-              jsx("button", {
-                onClick: (e) => {
-                  e.stopPropagation();
-                  setNetNode("tunnel");
-                },
-                className: `p-2 rounded-lg border transition-colors ${
-                  netNode === "tunnel"
-                    ? "bg-white/15 border-white text-white font-bold"
-                    : "bg-white/5 border-white/10 text-mono-300"
-                }`,
-                children: "Cloudflare Tunnel",
-              }),
-              jsx("button", {
-                onClick: (e) => {
-                  e.stopPropagation();
-                  setNetNode("mikrotik");
-                },
-                className: `p-2 rounded-lg border transition-colors ${
-                  netNode === "mikrotik"
-                    ? "bg-[#38BDF8]/20 border-[#38BDF8]/70 text-white font-bold"
-                    : "bg-white/5 border-white/10 text-mono-300"
-                }`,
-                children: "MikroTik QoS/VLAN",
-              }),
-            ],
-          }),
-          jsxs("div", {
-            className: "grid grid-cols-3 gap-1.5 text-[10px] font-mono",
-            children: [
-              { id: "lab", label: "Lab PCs" },
-              { id: "wifi", label: "OpenWrt" },
-              { id: "led", label: "Videotron" },
-            ].map((n) =>
-              jsx(
-                "button",
-                {
-                  onClick: (e) => {
-                    e.stopPropagation();
-                    setNetNode(n.id);
-                  },
-                  className: `p-1.5 rounded-lg border transition-colors ${
-                    netNode === n.id
-                      ? "bg-blue-500/15 border-blue-400 text-white font-bold"
-                      : "bg-white/[0.03] border-white/10 text-mono-400 hover:text-white"
-                  }`,
-                  children: n.label,
-                },
-                n.id
-              )
-            ),
-          }),
-          jsx("div", {
-            className:
-              "px-3 py-2 rounded-lg bg-black/50 border border-white/10 text-[10px] font-mono text-mono-300",
-            children: netNodeDetails[netNode],
-          }),
-        ],
-      });
-    };
 
     const glowColor =
       project.id === "aplikasi-absensi-mobile"
@@ -2277,43 +1809,15 @@ export function mountPortfolio({
                     className: "text-[#38BDF8] font-bold",
                     children: [project.index, " // ", stageYear],
                   }),
-                  hasScreenshot
-                    ? jsxs("div", {
-                        className: "lang-toggle",
-                        role: "group",
-                        "aria-label": "Preview Mode",
-                        children: [
-                          jsx("button", {
-                            onClick: (e) => {
-                              e.stopPropagation();
-                              setStageMode("screenshot");
-                            },
-                            className: `lang-toggle-btn ${
-                              stageMode === "screenshot" ? "is-active" : ""
-                            }`,
-                            children: "Screenshot",
-                          }),
-                          jsx("button", {
-                            onClick: (e) => {
-                              e.stopPropagation();
-                              setStageMode("demo");
-                            },
-                            className: `lang-toggle-btn ${
-                              stageMode === "demo" ? "is-active" : ""
-                            }`,
-                            children: lang === "en" ? "Live UI" : "Demo UI",
-                          }),
-                        ],
-                      })
-                    : badge &&
-                      jsx("span", {
-                        className: "text-white/60",
-                        children: badge,
-                      }),
+                  badge &&
+                    jsx("span", {
+                      className: "text-white/60",
+                      children: badge,
+                    }),
                 ],
               }),
 
-              hasScreenshot && stageMode === "screenshot"
+              hasScreenshot
                 ? jsxs("div", {
                     onClick: () => onOpenCaseStudy(project),
                     role: "button",
@@ -2326,7 +1830,10 @@ export function mountPortfolio({
                     },
                     className:
                       "demo-browser my-auto cursor-pointer group/img focus:outline-none",
-                    title: lang === "en" ? "Click to inspect case study" : "Klik untuk lihat studi kasus",
+                    title:
+                      lang === "en"
+                        ? "Click to inspect case study"
+                        : "Klik untuk lihat studi kasus",
                     children: [
                       jsxs("div", {
                         className:
@@ -2365,7 +1872,69 @@ export function mountPortfolio({
                       }),
                     ],
                   })
-                : renderCenterpiece(),
+                : jsxs("div", {
+                    className: "my-auto space-y-5",
+                    children: [
+                      jsxs("div", {
+                        className: "space-y-2",
+                        children: [
+                          jsx("div", {
+                            className:
+                              "text-[11px] font-mono uppercase tracking-wider text-white/50",
+                            children: `${project.role} • ${project.client}`,
+                          }),
+                          jsx("h4", {
+                            className:
+                              "text-xl font-extrabold text-white tracking-tight",
+                            children: title,
+                          }),
+                          jsx("p", {
+                            className:
+                              "text-sm text-mono-300 leading-relaxed",
+                            children: overview,
+                          }),
+                        ],
+                      }),
+                      jsxs("div", {
+                        className:
+                          "p-4 rounded-2xl bg-black/40 border border-white/10 space-y-2",
+                        children: [
+                          jsx("div", {
+                            className:
+                              "text-[10px] font-mono uppercase tracking-wider text-[#38BDF8] font-bold",
+                            children:
+                              lang === "en"
+                                ? "Implementation"
+                                : "Implementasi Teknis",
+                          }),
+                          jsx("p", {
+                            className: "text-xs text-mono-300 leading-relaxed",
+                            children: solution,
+                          }),
+                          availability &&
+                            jsx("div", {
+                              className:
+                                "text-[11px] font-mono text-emerald-400 pt-1",
+                              children: availability,
+                            }),
+                        ],
+                      }),
+                      jsx("div", {
+                        className: "flex flex-wrap gap-1.5",
+                        children: project.technologies.map((tech, idx) =>
+                          jsx(
+                            "span",
+                            {
+                              className:
+                                "px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-[10px] font-mono text-mono-200",
+                              children: tech,
+                            },
+                            idx
+                          )
+                        ),
+                      }),
+                    ],
+                  }),
 
               jsxs("div", {
                 className: "space-y-4 border-t border-white/10 pt-4",
