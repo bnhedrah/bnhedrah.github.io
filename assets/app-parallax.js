@@ -34,7 +34,7 @@ export function mountPortfolio({
     whatsappNumber: "6285817408349",
     email: "bnhedrahiqbal@gmail.com",
     portfolioUrl: "hedrah12.github.io/bnhedrah.github.io",
-    manifestoHeadline: "Keep networks live. Ship systems people rely on.",
+    manifestoHeadline: "I fix things. I build things. I create things.",
     manifestoStory: [
       "IT Support sejak 2019 di Universitas Asa Indonesia (DKI Jakarta) yang menangani infrastruktur operasional kampus dari ujung ke ujung: puluhan PC laboratorium, printer, Smart TV, LED videotron, hingga jaringan MikroTik, OpenWrt, VLAN, VPN, dan Cloudflare Tunnel.",
       "Terbiasa memecahkan masalah dari level komponen fisik—perakitan PC, penggantian hardware, soldering, dan pengukuran multimeter—hingga manajemen jaringan dan siaran resmi kampus dengan downtime mendekati 0%.",
@@ -886,8 +886,8 @@ export function mountPortfolio({
 
       const applyTransforms = () => {
         const vh = window.innerHeight || 800;
+        const isDesktop = window.innerWidth >= 1024;
         const s = Math.min(vh * 1.1, Math.max(0, scrollY));
-        const ratio = s / vh;
 
         if (layerGridRef.current) {
           layerGridRef.current.style.transform = `translate3d(${(mouseX * -6).toFixed(2)}px, ${(s * 0.14 + mouseY * -6).toFixed(2)}px, 0)`;
@@ -896,14 +896,19 @@ export function mountPortfolio({
           layerGlowRef.current.style.transform = `translate(-50%, -50%) translate3d(${(mouseX * 22).toFixed(2)}px, ${(s * 0.2 + mouseY * 18).toFixed(2)}px, 0)`;
         }
         if (layerPortraitRef.current) {
-          const scale = 1 - ratio * 0.03;
-          layerPortraitRef.current.style.transform = `translate3d(${(mouseX * 7).toFixed(2)}px, ${(s * 0.22 + mouseY * 5).toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+          const portraitY = isDesktop ? s * 0.12 + mouseY * 5 : 0;
+          const portraitX = isDesktop ? mouseX * 7 : 0;
+          layerPortraitRef.current.style.transform = `translate3d(${portraitX.toFixed(2)}px, ${portraitY.toFixed(2)}px, 0)`;
         }
         if (layerTagRef.current) {
-          layerTagRef.current.style.transform = `translate3d(${(mouseX * 16).toFixed(2)}px, ${(s * 0.14 + mouseY * 12).toFixed(2)}px, 0)`;
+          const tagX = isDesktop ? mouseX * 5 : 0;
+          const tagY = isDesktop ? mouseY * 4 : 0;
+          layerTagRef.current.style.transform = `translate3d(${tagX.toFixed(2)}px, ${tagY.toFixed(2)}px, 0)`;
         }
         if (layerTitleRef.current) {
-          layerTitleRef.current.style.transform = `translate3d(${(mouseX * 12).toFixed(2)}px, ${(s * -0.05 + mouseY * 8).toFixed(2)}px, 0)`;
+          const titleY = isDesktop ? s * -0.04 + mouseY * 6 : 0;
+          const titleX = isDesktop ? mouseX * 8 : 0;
+          layerTitleRef.current.style.transform = `translate3d(${titleX.toFixed(2)}px, ${titleY.toFixed(2)}px, 0)`;
         }
       };
 
@@ -973,33 +978,38 @@ export function mountPortfolio({
 
         jsxs("div", {
           className:
-            "relative z-10 w-full max-w-6xl mx-auto flex-1 flex flex-col items-center justify-center px-4 my-auto",
+            "relative z-10 w-full max-w-6xl mx-auto flex-1 flex items-center px-4 sm:px-6 lg:px-8 my-auto py-4",
           children: [
             jsxs("div", {
-              className: "relative w-full flex items-center justify-center",
+              className:
+                "w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center",
               children: [
-                jsxs("div", {
-                  ref: layerPortraitRef,
-                  className: "hero-layer hero-portrait-box",
-                  children: [
-                    jsx("img", {
-                      src: portraitUrl,
-                      alt: "Iqbal Maulana",
-                      className:
-                        "w-full h-full object-cover object-top filter grayscale contrast-[1.08] brightness-95",
-                      loading: "eager",
-                    }),
-                    jsx("div", {
-                      className:
-                        "absolute inset-0 bg-gradient-to-t from-[#05070B] via-transparent to-transparent opacity-90 pointer-events-none",
-                    }),
-                    jsxs("div", {
-                      ref: layerTagRef,
-                      className:
-                        "hero-layer absolute z-30 flex flex-col items-start pointer-events-none",
-                      style: { top: "14%", right: "1rem" },
-                      children: [
-                        jsxs("div", {
+                // Right on desktop, Top on mobile: Unobstructed Studio Portrait
+                jsx("div", {
+                  className:
+                    "order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end",
+                  children: jsxs("div", {
+                    ref: layerPortraitRef,
+                    className:
+                      "hero-layer hero-portrait-box rounded-3xl border border-white/10 bg-[#05070B] shadow-2xl",
+                    children: [
+                      jsx("img", {
+                        src: portraitUrl,
+                        alt: "Iqbal Maulana",
+                        className:
+                          "w-full h-full object-cover object-top filter grayscale contrast-[1.08] brightness-95",
+                        loading: "eager",
+                      }),
+                      jsx("div", {
+                        className:
+                          "absolute inset-0 bg-gradient-to-t from-[#05070B] via-transparent to-transparent opacity-80 pointer-events-none",
+                      }),
+                      jsx("div", {
+                        ref: layerTagRef,
+                        className:
+                          "hero-layer absolute z-20 pointer-events-none",
+                        style: { top: "1rem", right: "1rem" },
+                        children: jsxs("div", {
                           className:
                             "flex items-center gap-1.5 bg-[#0B1018]/90 border border-[#38BDF8]/50 text-[#38BDF8] text-[10px] sm:text-[11px] font-mono font-semibold tracking-wider px-2.5 py-1 rounded-md shadow-lg backdrop-blur-md",
                           children: [
@@ -1009,22 +1019,39 @@ export function mountPortfolio({
                             jsx("span", { children: "SYS.OPS // DEV" }),
                           ],
                         }),
-                      ],
-                    }),
-                  ],
+                      }),
+                    ],
+                  }),
                 }),
 
+                // Left on desktop, Below portrait on mobile: Clean Hero Typography & CTAs
                 jsxs("div", {
                   ref: layerTitleRef,
                   className:
-                    "hero-layer absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none text-center px-2",
+                    "hero-layer order-2 lg:order-1 lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-5",
                   children: [
+                    jsxs("div", {
+                      className:
+                        "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-mono-300",
+                      children: [
+                        jsx("span", {
+                          className: "w-1.5 h-1.5 rounded-full bg-[#38BDF8]",
+                        }),
+                        jsx("span", {
+                          children:
+                            lang === "en"
+                              ? "DKI JAKARTA • SINCE 2019"
+                              : "DKI JAKARTA • SEJAK 2019",
+                        }),
+                      ],
+                    }),
+
                     jsxs("h1", {
                       className:
-                        "relative font-extrabold hero-display-title select-none text-center hero-title-drop translate-y-12 sm:translate-y-16 md:translate-y-20",
+                        "font-extrabold hero-split-title select-none hero-title-drop",
                       children: [
-                        jsx("div", {
-                          className: "whitespace-nowrap",
+                        jsx("span", {
+                          className: "block",
                           style: {
                             backgroundImage:
                               "linear-gradient(180deg, #FFFFFF 22%, #F8FAFC 45%, #CBD5E1 75%, #94A3B8 95%)",
@@ -1033,14 +1060,11 @@ export function mountPortfolio({
                             WebkitTextFillColor: "transparent",
                             color: "transparent",
                           },
-                          children:
-                            lang === "en"
-                              ? "Keep networks live,"
-                              : "Jaga jaringan,",
+                          children: lang === "en" ? "Hi, I'm" : "Halo, saya",
                         }),
-                        jsxs("div", {
+                        jsxs("span", {
                           className:
-                            "whitespace-nowrap flex items-center justify-center mt-1 sm:mt-2",
+                            "inline-flex items-baseline justify-center lg:justify-start mt-1",
                           children: [
                             jsx("span", {
                               style: {
@@ -1051,101 +1075,95 @@ export function mountPortfolio({
                                 WebkitTextFillColor: "transparent",
                                 color: "transparent",
                               },
-                              children:
-                                lang === "en"
-                                  ? "ship real systems"
-                                  : "bangun sistemnya",
+                              children: "Iqbal",
                             }),
                             jsx("span", {
                               className:
-                                "inline-block bg-[#38BDF8] rounded-[3px] ml-1.5 sm:ml-2.5 lg:ml-3 glow-hero-accent",
+                                "inline-block bg-[#38BDF8] rounded-[3px] ml-2 glow-hero-accent",
                               style: {
-                                width: "clamp(0.75rem, 1.7vw, 1.5rem)",
-                                height: "clamp(0.75rem, 1.7vw, 1.5rem)",
-                                verticalAlign: "baseline",
-                                marginBottom: "0.08em",
+                                width: "clamp(0.65rem, 1.25vw, 1.15rem)",
+                                height: "clamp(0.65rem, 1.25vw, 1.15rem)",
+                                marginBottom: "0.06em",
                               },
                             }),
                           ],
                         }),
                       ],
                     }),
-                  ],
-                }),
-              ],
-            }),
 
-            // Positioning Subtitle + Open Credibility Line
-            jsxs("div", {
-              className:
-                "relative z-30 text-center space-y-2.5 mt-3 sm:mt-5 max-w-2xl",
-              children: [
-                jsx("p", {
-                  className:
-                    "text-sm sm:text-base font-sans text-mono-200 tracking-tight",
-                  children:
-                    lang === "en"
-                      ? "Iqbal Maulana — IT Support, Network Technician & Full-Stack Application Developer."
-                      : "Iqbal Maulana — IT Support, Teknisi Jaringan & Pengembang Aplikasi Web serta Mobile.",
-                }),
-                jsxs("div", {
-                  className:
-                    "flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-mono text-white/50",
-                  children: [
-                    jsx("span", {
-                      children:
-                        lang === "en"
-                          ? "7+ Years Since 2019 • Jakarta"
-                          : "7+ Tahun Sejak 2019 • Jakarta",
+                    jsxs("div", {
+                      className: "space-y-2.5 max-w-xl",
+                      children: [
+                        jsx("p", {
+                          className:
+                            "text-sm sm:text-base font-sans text-mono-200 tracking-tight leading-relaxed",
+                          children:
+                            lang === "en"
+                              ? "Iqbal Maulana — IT Support, Network Technician & Full-Stack Web/Mobile Application Developer."
+                              : "Iqbal Maulana — IT Support, Teknisi Jaringan & Pengembang Aplikasi Web serta Mobile.",
+                        }),
+                        jsxs("div", {
+                          className:
+                            "flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-[11px] font-mono text-white/50",
+                          children: [
+                            jsx("span", {
+                              children:
+                                lang === "en"
+                                  ? "Universitas Asa Indonesia"
+                                  : "Universitas Asa Indonesia",
+                            }),
+                            jsx("span", { className: "text-white/20", children: "/" }),
+                            jsx("span", {
+                              children:
+                                lang === "en"
+                                  ? "4 Production Systems"
+                                  : "4 Karya Produksi",
+                            }),
+                            jsx("span", { className: "text-white/20", children: "/" }),
+                            jsx("span", {
+                              children: "MikroTik • Laravel • React Native",
+                            }),
+                          ],
+                        }),
+                      ],
                     }),
-                    jsx("span", { className: "text-white/20", children: "/" }),
-                    jsx("span", {
-                      children:
-                        lang === "en"
-                          ? "4 Production Systems"
-                          : "4 Karya Produksi",
-                    }),
-                    jsx("span", { className: "text-white/20", children: "/" }),
-                    jsx("span", {
-                      children: "MikroTik • Laravel • React Native",
-                    }),
-                  ],
-                }),
-              ],
-            }),
 
-            jsxs("div", {
-              className:
-                "relative z-30 flex flex-wrap items-center justify-center gap-3 pt-5",
-              children: [
-                jsxs("button", {
-                  onClick: onOpenCV,
-                  "data-cursor": "RESUME",
-                  className:
-                    "flex items-center space-x-2 px-5 py-2.5 rounded-full bg-[#38BDF8] hover:bg-[#0EA5E9] text-[#05070B] text-xs font-mono font-bold tracking-wider transition-all shadow-lg shadow-[#38BDF8]/25 active:scale-95",
-                  children: [
-                    jsx(IconFileText, { className: "w-3.5 h-3.5" }),
-                    jsx("span", {
-                      children:
-                        lang === "en"
-                          ? "View Full CV (PDF)"
-                          : "Lihat CV Lengkap (PDF)",
+                    jsxs("div", {
+                      className:
+                        "flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1",
+                      children: [
+                        jsxs("button", {
+                          onClick: onOpenCV,
+                          "data-cursor": "RESUME",
+                          className:
+                            "flex items-center space-x-2 px-5 py-2.5 rounded-full bg-[#38BDF8] hover:bg-[#0EA5E9] text-[#05070B] text-xs font-mono font-bold tracking-wider transition-all shadow-lg shadow-[#38BDF8]/25 active:scale-95",
+                          children: [
+                            jsx(IconFileText, { className: "w-3.5 h-3.5" }),
+                            jsx("span", {
+                              children:
+                                lang === "en"
+                                  ? "View Full CV (PDF)"
+                                  : "Lihat CV Lengkap (PDF)",
+                            }),
+                          ],
+                        }),
+                        jsxs("a", {
+                          href: "#projects",
+                          "data-cursor": "PROYEK",
+                          className:
+                            "flex items-center space-x-1.5 px-5 py-2.5 rounded-full bg-white/[0.07] hover:bg-white/15 border border-white/15 text-white text-xs font-mono tracking-wider transition-all active:scale-95 backdrop-blur-md",
+                          children: [
+                            jsx("span", {
+                              children:
+                                lang === "en"
+                                  ? "Explore Case Studies"
+                                  : "Bukti Karya & Proyek",
+                            }),
+                            jsx(IconChevronDown, { className: "w-3.5 h-3.5" }),
+                          ],
+                        }),
+                      ],
                     }),
-                  ],
-                }),
-                jsxs("a", {
-                  href: "#projects",
-                  "data-cursor": "PROYEK",
-                  className:
-                    "flex items-center space-x-1.5 px-5 py-2.5 rounded-full bg-white/[0.07] hover:bg-white/15 border border-white/15 text-white text-xs font-mono tracking-wider transition-all active:scale-95 backdrop-blur-md",
-                  children: [
-                    jsx("span", {
-                      children:
-                        lang === "en"
-                          ? "Explore Case Studies"
-                          : "Bukti Karya & Proyek",
-                    }),
-                    jsx(IconChevronDown, { className: "w-3.5 h-3.5" }),
                   ],
                 }),
               ],
