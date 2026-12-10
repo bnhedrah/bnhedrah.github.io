@@ -98,7 +98,7 @@ export function mountPortfolio({
       role: "Full-Stack Developer",
       featured: true,
       url: "https://spmi.asaindo.ac.id",
-      image: "", // Opsional: isi path screenshot misal "./assets/spmi-preview.png"
+      image: "./assets/spmi-preview.jpg",
     },
     {
       id: "aplikasi-absensi-mobile",
@@ -191,7 +191,7 @@ export function mountPortfolio({
       role: "Web Developer dan System Maintainer",
       featured: true,
       url: "https://ai.asaindo.ac.id",
-      image: "", // Opsional: isi path screenshot misal "./assets/portal-ai-preview.png"
+      image: "./assets/portal-ai-preview.jpg",
     },
     {
       id: "infrastruktur-it-kampus",
@@ -1745,6 +1745,7 @@ export function mountPortfolio({
   function ProjectStageCanvas({ project, lang, onOpenCaseStudy }) {
     const stageRef = useRef(null);
     const [imgFailed, setImgFailed] = useState(false);
+    const [stageMode, setStageMode] = useState("screenshot");
     const [spmiTab, setSpmiTab] = useState("FTI");
     const [gpsMode, setGpsMode] = useState("valid");
     const [aiPrompt, setAiPrompt] = useState("pmb");
@@ -1752,6 +1753,7 @@ export function mountPortfolio({
 
     useEffect(() => {
       setImgFailed(false);
+      setStageMode(project.image ? "screenshot" : "demo");
     }, [project.id, project.image]);
 
     const onPointerMove = (e) => {
@@ -2275,25 +2277,93 @@ export function mountPortfolio({
                     className: "text-[#38BDF8] font-bold",
                     children: [project.index, " // ", stageYear],
                   }),
-                  badge &&
-                    jsx("span", {
-                      className: "text-white/60",
-                      children: badge,
-                    }),
+                  hasScreenshot
+                    ? jsxs("div", {
+                        className: "lang-toggle",
+                        role: "group",
+                        "aria-label": "Preview Mode",
+                        children: [
+                          jsx("button", {
+                            onClick: (e) => {
+                              e.stopPropagation();
+                              setStageMode("screenshot");
+                            },
+                            className: `lang-toggle-btn ${
+                              stageMode === "screenshot" ? "is-active" : ""
+                            }`,
+                            children: "Screenshot",
+                          }),
+                          jsx("button", {
+                            onClick: (e) => {
+                              e.stopPropagation();
+                              setStageMode("demo");
+                            },
+                            className: `lang-toggle-btn ${
+                              stageMode === "demo" ? "is-active" : ""
+                            }`,
+                            children: lang === "en" ? "Live UI" : "Demo UI",
+                          }),
+                        ],
+                      })
+                    : badge &&
+                      jsx("span", {
+                        className: "text-white/60",
+                        children: badge,
+                      }),
                 ],
               }),
 
-              hasScreenshot
-                ? jsx("div", {
+              hasScreenshot && stageMode === "screenshot"
+                ? jsxs("div", {
+                    onClick: () => onOpenCaseStudy(project),
+                    role: "button",
+                    tabIndex: 0,
+                    onKeyDown: (e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        onOpenCaseStudy(project);
+                      }
+                    },
                     className:
-                      "my-auto overflow-hidden rounded-2xl border border-white/15 bg-black/50",
-                    children: jsx("img", {
-                      src: project.image,
-                      alt: title,
-                      onError: () => setImgFailed(true),
-                      className: "w-full h-56 object-cover object-top",
-                      loading: "lazy",
-                    }),
+                      "demo-browser my-auto cursor-pointer group/img focus:outline-none",
+                    title: lang === "en" ? "Click to inspect case study" : "Klik untuk lihat studi kasus",
+                    children: [
+                      jsxs("div", {
+                        className:
+                          "flex items-center justify-between px-4 py-2 border-b border-white/10 bg-white/[0.03]",
+                        children: [
+                          jsxs("div", {
+                            className: "flex items-center gap-1.5",
+                            children: [
+                              jsx("span", { className: "w-2 h-2 rounded-full bg-rose-400/70" }),
+                              jsx("span", { className: "w-2 h-2 rounded-full bg-amber-400/70" }),
+                              jsx("span", { className: "w-2 h-2 rounded-full bg-emerald-400/70" }),
+                            ],
+                          }),
+                          jsx("span", {
+                            className: "text-[10px] font-mono text-mono-400",
+                            children: project.url
+                              ? project.url.replace("https://", "")
+                              : title,
+                          }),
+                          jsx("span", {
+                            className: "text-[9px] font-mono text-emerald-400 font-bold",
+                            children: "● REAL APP",
+                          }),
+                        ],
+                      }),
+                      jsx("div", {
+                        className: "overflow-hidden bg-[#080a10]",
+                        children: jsx("img", {
+                          src: project.image,
+                          alt: title,
+                          onError: () => setImgFailed(true),
+                          className:
+                            "w-full h-auto block transition-transform duration-500 group-hover/img:scale-[1.02]",
+                          loading: "lazy",
+                        }),
+                      }),
+                    ],
                   })
                 : renderCenterpiece(),
 
@@ -2432,6 +2502,45 @@ export function mountPortfolio({
             className:
               "space-y-8 border-t border-white/10 pt-8 text-sm sm:text-base leading-relaxed text-mono-300 font-normal",
             children: [
+              project.image &&
+                jsxs("div", {
+                  className: "demo-browser",
+                  children: [
+                    jsxs("div", {
+                      className:
+                        "flex items-center justify-between px-4 py-2 border-b border-white/10 bg-white/[0.03]",
+                      children: [
+                        jsxs("div", {
+                          className: "flex items-center gap-1.5",
+                          children: [
+                            jsx("span", { className: "w-2 h-2 rounded-full bg-rose-400/70" }),
+                            jsx("span", { className: "w-2 h-2 rounded-full bg-amber-400/70" }),
+                            jsx("span", { className: "w-2 h-2 rounded-full bg-emerald-400/70" }),
+                          ],
+                        }),
+                        jsx("span", {
+                          className: "text-[10px] font-mono text-mono-400",
+                          children: project.url
+                            ? project.url.replace("https://", "")
+                            : title,
+                        }),
+                        jsx("span", {
+                          className: "text-[9px] font-mono text-emerald-400 font-bold",
+                          children: "● SCREENSHOT",
+                        }),
+                      ],
+                    }),
+                    jsx("div", {
+                      className: "overflow-hidden bg-[#080a10]",
+                      children: jsx("img", {
+                        src: project.image,
+                        alt: title,
+                        className: "w-full h-auto block",
+                        loading: "lazy",
+                      }),
+                    }),
+                  ],
+                }),
               jsxs("div", {
                 className: "space-y-2",
                 children: [
@@ -2804,10 +2913,21 @@ export function mountPortfolio({
                             className: "text-sm text-mono-400 leading-relaxed",
                             children: problemText,
                           }),
-                          // Mobile inline impact & live URL preview (visible on < 1024px)
+                          // Mobile inline screenshot, impact & live URL preview (visible on < 1024px)
                           jsxs("div", {
-                            className: "lg:hidden space-y-2 pt-1",
+                            className: "lg:hidden space-y-2.5 pt-1",
                             children: [
+                              project.image &&
+                                jsx("div", {
+                                  className:
+                                    "overflow-hidden rounded-xl border border-white/10 bg-[#080a10]",
+                                  children: jsx("img", {
+                                    src: project.image,
+                                    alt: title,
+                                    className: "w-full h-auto block",
+                                    loading: "lazy",
+                                  }),
+                                }),
                               jsxs("div", {
                                 className:
                                   "text-xs font-mono text-emerald-400 flex items-center gap-2",
