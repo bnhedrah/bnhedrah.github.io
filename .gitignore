@@ -1,0 +1,8 @@
+# Local agent skills & lockfile
+.agents/
+skills-lock.json
+
+# Source documents & OS artifacts
+*.docx
+.DS_Store
+Thumbs.db
