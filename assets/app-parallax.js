@@ -897,7 +897,7 @@ export function mountPortfolio({
           layerGlowRef.current.style.transform = `translate(-50%, -50%) translate3d(${(mouseX * 22).toFixed(2)}px, ${(s * 0.2 + mouseY * 18).toFixed(2)}px, 0)`;
         }
         if (layerPortraitRef.current) {
-          const portraitY = isDesktop ? mouseY * 4 : 0;
+          const portraitY = isDesktop ? s * 0.08 + mouseY * 4 : 0;
           const portraitX = isDesktop ? mouseX * 6 : 0;
           layerPortraitRef.current.style.transform = `translate3d(${portraitX.toFixed(2)}px, ${portraitY.toFixed(2)}px, 0)`;
         }
@@ -907,8 +907,8 @@ export function mountPortfolio({
           layerTagRef.current.style.transform = `translate3d(${tagX.toFixed(2)}px, ${tagY.toFixed(2)}px, 0)`;
         }
         if (layerTitleRef.current) {
-          const titleY = isDesktop ? mouseY * 5 : 0;
-          const titleX = isDesktop ? mouseX * 7 : 0;
+          const titleY = isDesktop ? s * 0.02 + mouseY * 6 : 0;
+          const titleX = isDesktop ? mouseX * 8 : 0;
           layerTitleRef.current.style.transform = `translate3d(${titleX.toFixed(2)}px, ${titleY.toFixed(2)}px, 0)`;
         }
       };
@@ -979,125 +979,130 @@ export function mountPortfolio({
 
         jsxs("div", {
           className:
-            "relative z-10 w-full max-w-4xl mx-auto flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 my-auto py-4 text-center",
+            "relative z-10 w-full max-w-5xl mx-auto flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 my-auto py-3 text-center",
           children: [
-            // Centered Unobstructed Studio Portrait
+            // Centered Portrait Stage with Display Headline Anchored Directly at Chest Level
             jsxs("div", {
-              ref: layerPortraitRef,
-              className:
-                "hero-layer hero-portrait-box rounded-3xl border border-white/10 bg-[#05070B] shadow-2xl mx-auto",
+              className: "relative w-full flex items-center justify-center",
               children: [
-                jsx("img", {
-                  src: portraitUrl,
-                  alt: "Iqbal Maulana",
-                  className:
-                    "w-full h-full object-cover object-top filter grayscale contrast-[1.08] brightness-95",
-                  loading: "eager",
+                jsxs("div", {
+                  ref: layerPortraitRef,
+                  className: "hero-layer hero-portrait-box",
+                  children: [
+                    jsx("img", {
+                      src: portraitUrl,
+                      alt: "Iqbal Maulana",
+                      className:
+                        "w-full h-full object-cover object-top filter grayscale contrast-[1.1] brightness-95",
+                      loading: "eager",
+                    }),
+                    jsx("div", {
+                      ref: layerTagRef,
+                      className: "hero-layer absolute z-20 pointer-events-none",
+                      style: { top: "0.9rem", right: "0.9rem" },
+                      children: jsxs("div", {
+                        className:
+                          "flex items-center gap-1.5 bg-[#0B1018]/90 border border-[#38BDF8]/50 text-[#38BDF8] text-[9px] sm:text-[10px] font-mono font-semibold tracking-wider px-2.5 py-1 rounded-md shadow-lg backdrop-blur-md",
+                        children: [
+                          jsx("span", {
+                            className: "w-1.5 h-1.5 rounded-full bg-emerald-400",
+                          }),
+                          jsx("span", { children: "SYS.OPS // DEV" }),
+                        ],
+                      }),
+                    }),
+                  ],
                 }),
+
+                // Display Title positioned in front of the portrait, specifically at chest level
                 jsx("div", {
-                  className:
-                    "absolute inset-0 bg-gradient-to-t from-[#05070B] via-transparent to-transparent opacity-80 pointer-events-none",
-                }),
-                jsx("div", {
-                  ref: layerTagRef,
-                  className: "hero-layer absolute z-20 pointer-events-none",
-                  style: { top: "0.75rem", right: "0.75rem" },
-                  children: jsxs("div", {
+                  ref: layerTitleRef,
+                  className: "hero-layer hero-chest-overlay px-2",
+                  children: jsxs("h1", {
                     className:
-                      "flex items-center gap-1.5 bg-[#0B1018]/90 border border-[#38BDF8]/50 text-[#38BDF8] text-[9px] sm:text-[10px] font-mono font-semibold tracking-wider px-2 py-0.5 rounded-md shadow-lg backdrop-blur-md",
+                      "font-extrabold hero-chest-title select-none hero-title-drop",
                     children: [
                       jsx("span", {
-                        className: "w-1.5 h-1.5 rounded-full bg-emerald-400",
+                        className: "block whitespace-nowrap",
+                        style: {
+                          backgroundImage:
+                            "linear-gradient(180deg, #FFFFFF 28%, #E2E8F0 72%, #94A3B8 100%)",
+                          WebkitBackgroundClip: "text",
+                          backgroundClip: "text",
+                          WebkitTextFillColor: "transparent",
+                          color: "transparent",
+                        },
+                        children: lang === "en" ? "Hi, I'm" : "Halo, saya",
                       }),
-                      jsx("span", { children: "SYS.OPS // DEV" }),
+                      jsxs("span", {
+                        className:
+                          "inline-flex items-baseline justify-center whitespace-nowrap mt-1",
+                        children: [
+                          jsx("span", {
+                            style: {
+                              backgroundImage:
+                                "linear-gradient(180deg, #FFFFFF 28%, #E2E8F0 72%, #94A3B8 100%)",
+                              WebkitBackgroundClip: "text",
+                              backgroundClip: "text",
+                              WebkitTextFillColor: "transparent",
+                              color: "transparent",
+                            },
+                            children: "Iqbal",
+                          }),
+                          jsx("span", {
+                            className:
+                              "inline-block bg-[#38BDF8] rounded-[3px] ml-2 glow-hero-accent",
+                            style: {
+                              width: "clamp(0.6rem, 1.3vw, 1.15rem)",
+                              height: "clamp(0.6rem, 1.3vw, 1.15rem)",
+                              verticalAlign: "baseline",
+                              marginBottom: "0.05em",
+                            },
+                          }),
+                        ],
+                      }),
                     ],
                   }),
                 }),
               ],
             }),
 
-            // Centered Hero Typography & CTAs cleanly BELOW portrait
+            // Cleanly Centered Identity, Spec Strip & CTAs below Portrait
             jsxs("div", {
-              ref: layerTitleRef,
               className:
-                "hero-layer flex flex-col items-center text-center space-y-3.5 mt-5 sm:mt-6",
+                "relative z-30 flex flex-col items-center text-center space-y-3 mt-4 sm:mt-5 max-w-2xl",
               children: [
+                jsx("p", {
+                  className:
+                    "text-sm sm:text-base font-sans text-mono-200 tracking-tight leading-relaxed",
+                  children:
+                    lang === "en"
+                      ? "Iqbal Maulana | IT Support, Network Technician & Web/Mobile Application Developer."
+                      : "Iqbal Maulana | IT Support, Teknisi Jaringan & Pengembang Aplikasi Web serta Mobile.",
+                }),
                 jsxs("div", {
                   className:
-                    "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-mono-300",
+                    "flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-mono text-white/50",
                   children: [
-                    jsx("span", {
-                      className: "w-1.5 h-1.5 rounded-full bg-[#38BDF8]",
-                    }),
                     jsx("span", {
                       children:
                         lang === "en"
-                          ? "DKI JAKARTA • SINCE 2019"
-                          : "DKI JAKARTA • SEJAK 2019",
+                          ? "Jakarta, Since 2019"
+                          : "Jakarta, Sejak 2019",
                     }),
-                  ],
-                }),
-
-                jsxs("h1", {
-                  className:
-                    "font-extrabold hero-centered-title select-none hero-title-drop",
-                  children: [
+                    jsx("span", { className: "text-white/20", children: "/" }),
                     jsx("span", {
-                      style: {
-                        backgroundImage:
-                          "linear-gradient(180deg, #FFFFFF 22%, #F8FAFC 45%, #CBD5E1 75%, #94A3B8 95%)",
-                        WebkitBackgroundClip: "text",
-                        backgroundClip: "text",
-                        WebkitTextFillColor: "transparent",
-                        color: "transparent",
-                      },
-                      children: lang === "en" ? "Hi, I'm Iqbal" : "Halo, saya Iqbal",
-                    }),
-                    jsx("span", {
-                      className:
-                        "inline-block bg-[#38BDF8] rounded-[3px] ml-2 glow-hero-accent",
-                      style: {
-                        width: "clamp(0.6rem, 1.2vw, 1.05rem)",
-                        height: "clamp(0.6rem, 1.2vw, 1.05rem)",
-                        verticalAlign: "baseline",
-                        marginBottom: "0.04em",
-                      },
-                    }),
-                  ],
-                }),
-
-                jsxs("div", {
-                  className: "space-y-2 max-w-2xl",
-                  children: [
-                    jsx("p", {
-                      className:
-                        "text-sm sm:text-base font-sans text-mono-200 tracking-tight leading-relaxed",
                       children:
                         lang === "en"
-                          ? "Iqbal Maulana | IT Support, Network Technician & Web/Mobile Application Developer."
-                          : "Iqbal Maulana | IT Support, Teknisi Jaringan & Pengembang Aplikasi Web serta Mobile.",
+                          ? "4 Production Systems"
+                          : "4 Karya Produksi",
                     }),
-                    jsxs("div", {
-                      className:
-                        "flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-mono text-white/50",
-                      children: [
-                        jsx("span", { children: "Universitas Asa Indonesia" }),
-                        jsx("span", { className: "text-white/20", children: "/" }),
-                        jsx("span", {
-                          children:
-                            lang === "en"
-                              ? "4 Production Systems"
-                              : "4 Karya Produksi",
-                        }),
-                        jsx("span", { className: "text-white/20", children: "/" }),
-                        jsx("span", {
-                          children: "MikroTik • Laravel • React Native",
-                        }),
-                      ],
+                    jsx("span", { className: "text-white/20", children: "/" }),
+                    jsx("span", {
+                      children: "MikroTik • Laravel • React Native",
                     }),
                   ],
                 }),
-
                 jsxs("div", {
                   className:
                     "flex flex-wrap items-center justify-center gap-3 pt-1.5",
@@ -1329,25 +1334,23 @@ export function mountPortfolio({
           children: [
             jsx("div", {
               "data-parallax": "",
-              style: { "--px": "-150px" },
+              style: { "--px": "-65px" },
               className:
-                "parallax-inner-x whitespace-nowrap flex items-center justify-center gap-8 sm:gap-12 text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight uppercase select-none",
+                "parallax-inner-x whitespace-nowrap flex items-center justify-center gap-5 sm:gap-8 text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight uppercase select-none",
               children: [
                 { text: "I FIX THINGS", outline: false },
-                { text: "•", pink: true },
+                { text: "•", accent: true },
                 { text: "I BUILD THINGS", outline: true },
-                { text: "•", pink: true },
+                { text: "•", accent: true },
                 { text: "I CREATE THINGS", outline: false },
-                { text: "•", pink: true },
-                { text: "INFRASTRUCTURE", outline: true },
               ].map((item, idx) =>
                 jsx(
                   "span",
                   {
-                    className: item.pink
-                      ? "text-[#38BDF8] text-2xl sm:text-4xl"
+                    className: item.accent
+                      ? "text-[#38BDF8] text-xl sm:text-3xl"
                       : item.outline
-                      ? "kinetic-outline font-editorial lowercase tracking-normal"
+                      ? "kinetic-outline"
                       : "text-white/90",
                     children: item.text,
                   },
@@ -1557,6 +1560,38 @@ export function mountPortfolio({
                               viewBox: "0 0 180 42",
                               className: "w-full h-10",
                               children: [
+                                jsx(
+                                  "line",
+                                  {
+                                    x1: "0",
+                                    y1: "14",
+                                    x2: "180",
+                                    y2: "14",
+                                    stroke: "rgba(255,255,255,0.06)",
+                                    strokeWidth: "1",
+                                  },
+                                  "g1"
+                                ),
+                                jsx(
+                                  "line",
+                                  {
+                                    x1: "0",
+                                    y1: "28",
+                                    x2: "180",
+                                    y2: "28",
+                                    stroke: "rgba(255,255,255,0.06)",
+                                    strokeWidth: "1",
+                                  },
+                                  "g2"
+                                ),
+                                jsx(
+                                  "path",
+                                  {
+                                    d: "M0,30 L28,26 L54,28 L76,12 L104,22 L132,10 L156,16 L180,8 L180,42 L0,42 Z",
+                                    fill: "rgba(52, 211, 153, 0.12)",
+                                  },
+                                  "area"
+                                ),
                                 jsx(
                                   "path",
                                   {
@@ -2968,11 +3003,11 @@ export function mountPortfolio({
                   ],
                 }),
                 jsx("span", {
-                  className: "text-xs font-mono text-mono-400",
+                  className: "text-xs font-mono text-mono-400 shrink-0",
                   children:
                     lang === "en"
-                      ? "Field-tested since 2019"
-                      : "Perjalanan karir & kompetensi teruji",
+                      ? "Tested since 2019"
+                      : "Teruji sejak 2019",
                 }),
               ],
             }),
@@ -3003,8 +3038,13 @@ export function mountPortfolio({
                   "div",
                   {
                     onMouseMove: handleCardPointerMove,
-                    className: "bento-card p-6 space-y-1.5",
+                    className: "bento-card p-6 space-y-2",
                     children: [
+                      jsx("div", {
+                        className:
+                          "relative z-10 text-[10px] font-mono text-[#38BDF8] font-bold tracking-wider",
+                        children: `0${i + 1}`,
+                      }),
                       jsx("div", {
                         className:
                           "relative z-10 text-2xl sm:text-3xl font-extrabold text-white tracking-tight",
@@ -3185,10 +3225,23 @@ export function mountPortfolio({
                             className:
                               "flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-white/[0.03]",
                             children: [
-                              jsx("span", {
-                                className:
-                                  "text-[10px] font-mono text-mono-400",
-                                children: "iqbal@jakarta:~",
+                              jsxs("div", {
+                                className: "flex items-center gap-2.5",
+                                children: [
+                                  jsxs("div", {
+                                    className: "flex items-center gap-1.5",
+                                    children: [
+                                      jsx("span", { className: "w-2 h-2 rounded-full bg-rose-400/70" }),
+                                      jsx("span", { className: "w-2 h-2 rounded-full bg-amber-400/70" }),
+                                      jsx("span", { className: "w-2 h-2 rounded-full bg-emerald-400/70" }),
+                                    ],
+                                  }),
+                                  jsx("span", {
+                                    className:
+                                      "text-[10px] font-mono text-mono-400",
+                                    children: "iqbal@jakarta:~",
+                                  }),
+                                ],
                               }),
                               jsxs("div", {
                                 className: "flex items-center gap-1",
@@ -3441,7 +3494,7 @@ export function mountPortfolio({
                               jsx(
                                 "span",
                                 {
-                                  className: "font-editorial text-[#38BDF8] font-normal",
+                                  className: "text-[#38BDF8]",
                                   children: "connect",
                                 },
                                 "en-c"
@@ -3453,7 +3506,7 @@ export function mountPortfolio({
                               jsx(
                                 "span",
                                 {
-                                  className: "font-editorial text-[#38BDF8] font-normal",
+                                  className: "text-[#38BDF8]",
                                   children: "terhubung",
                                 },
                                 "id-c"
@@ -3528,8 +3581,8 @@ export function mountPortfolio({
                             className: "text-xs font-mono text-mono-400 mt-1.5",
                             children:
                               lang === "en"
-                                ? "Send a direct WhatsApp message →"
-                                : "Kirim pesan langsung via WhatsApp →",
+                                ? "Message directly on WhatsApp"
+                                : "Kirim pesan langsung via WhatsApp",
                           }),
                         ],
                       }),
@@ -3585,15 +3638,15 @@ export function mountPortfolio({
                           jsx("a", {
                             href: `mailto:${PROFILE.contacts.email}`,
                             className:
-                              "text-2xl sm:text-3xl font-extrabold text-white group-hover:text-[#38BDF8] transition-colors block truncate tracking-tight",
+                              "contact-email-text font-extrabold text-white group-hover:text-[#38BDF8] transition-colors block tracking-tight",
                             children: PROFILE.contacts.email,
                           }),
                           jsx("div", {
                             className: "text-xs font-mono text-mono-400 mt-1.5",
                             children:
                               lang === "en"
-                                ? "Send an email directly →"
-                                : "Kirim surat elektronik langsung →",
+                                ? "Send an email directly"
+                                : "Kirim surat elektronik langsung",
                           }),
                         ],
                       }),
