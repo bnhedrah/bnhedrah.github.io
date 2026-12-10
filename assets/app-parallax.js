@@ -36,14 +36,14 @@ export function mountPortfolio({
     portfolioUrl: "hedrah12.github.io/bnhedrah.github.io",
     manifestoHeadline: "I fix things. I build things. I create things.",
     manifestoStory: [
-      "IT Support sejak 2019 di Universitas Asa Indonesia (DKI Jakarta) yang menangani infrastruktur operasional kampus dari ujung ke ujung: puluhan PC laboratorium, printer, Smart TV, LED videotron, hingga jaringan MikroTik, OpenWrt, VLAN, VPN, dan Cloudflare Tunnel.",
-      "Terbiasa memecahkan masalah dari level komponen fisik—perakitan PC, penggantian hardware, soldering, dan pengukuran multimeter—hingga manajemen jaringan dan siaran resmi kampus dengan downtime mendekati 0%.",
-      "Di sisi pengembangan perangkat lunak, saya merancang dan merilis aplikasi web serta mobile produksi (Laravel, React, React Native, Node.js, MySQL) berbantuan workflow AI untuk mendigitalisasi audit mutu, presensi anti-Fake GPS, dan layanan informasi kampus. Saat ini terbuka untuk posisi IT Support, Network Technician, atau Full-Stack Developer.",
+      "IT Support sejak 2019 di Universitas Asa Indonesia (DKI Jakarta) yang menangani infrastruktur operasional kampus, mulai dari puluhan PC laboratorium, printer, Smart TV, LED videotron, hingga jaringan MikroTik, OpenWrt, VLAN, VPN, dan Cloudflare Tunnel.",
+      "Terbiasa menangani masalah dari level komponen fisik (perakitan PC, penggantian hardware, soldering, dan pengukuran multimeter) hingga pengelolaan jaringan dan siaran resmi kampus dengan downtime mendekati 0%.",
+      "Di sisi pengembangan perangkat lunak, saya membangun aplikasi web dan mobile produksi (Laravel, React, React Native, Node.js, MySQL) dengan bantuan AI untuk pemrograman, guna mendigitalisasi audit mutu, presensi anti-Fake GPS, dan layanan informasi kampus. Saat ini terbuka untuk posisi IT Support, Network Technician, atau Full-Stack Developer.",
     ],
     manifestoStoryEn: [
-      "IT Support specialist since 2019 at Universitas Asa Indonesia (DKI Jakarta), keeping campus infrastructure reliable end to end—from lab PCs, printers, Smart TVs, and LED videotrons to MikroTik, OpenWrt, VLANs, VPNs, and Cloudflare Tunnel.",
-      "Comfortable debugging across layers: component-level electronics (soldering, multimeter diagnostics, PC builds), Windows/Linux provisioning, and campus network QoS with near-zero downtime.",
-      "On the software side, I architect and ship production web and mobile applications (Laravel, React, React Native, Node.js, MySQL) using AI-assisted engineering workflows—open to full-time IT Support, Infrastructure, or Full-Stack Developer roles.",
+      "IT Support specialist since 2019 at Universitas Asa Indonesia (DKI Jakarta), keeping campus infrastructure reliable across lab PCs, printers, Smart TVs, LED videotrons, MikroTik, OpenWrt, VLANs, VPNs, and Cloudflare Tunnel.",
+      "Experienced across hardware and network layers: component-level electronics (soldering, multimeter diagnostics, PC assembly), Windows and Linux provisioning, plus campus network QoS with near-zero downtime.",
+      "On the software side, I build production web and mobile applications (Laravel, React, React Native, Node.js, MySQL) with AI-assisted development. Open to full-time IT Support, Infrastructure, or Full-Stack Developer roles.",
     ],
     contacts: {
       email: "bnhedrahiqbal@gmail.com",
@@ -201,8 +201,8 @@ export function mountPortfolio({
       category: "IT Support dan Network Engineering",
       filterGroup: "infra",
       client: "Laboratorium Komputer, Ruang Rapat & Aula",
-      year: "2020 — Sekarang",
-      yearEn: "2020 — Present",
+      year: "2020 s.d. Sekarang",
+      yearEn: "2020 to Present",
       impact: "Jaringan lab dan Wi-Fi stabil dengan downtime mendekati 0%",
       impactEn: "Stable lab & Wi-Fi network with near-zero downtime",
       cvBadge: "Mendukung Kampus Sejak 2019",
@@ -243,7 +243,8 @@ export function mountPortfolio({
 
   const EXPERIENCES = [
     {
-      period: "2019 — SEKARANG",
+      period: "2019 s.d. SEKARANG",
+      periodEn: "2019 to PRESENT",
       role: "IT Support dan Teknisi IT",
       roleEn: "IT Support & IT Technician",
       organization: "Universitas Asa Indonesia",
@@ -280,7 +281,7 @@ export function mountPortfolio({
       institution: "Universitas Asa Indonesia",
       degree: "S1 Teknologi Informasi",
       degreeEn: "B.Sc. in Information Technology",
-      period: "2023 — 2027",
+      period: "2023 s.d. 2027",
       status: "Semester Akhir",
       statusEn: "Final Semester",
       location: "DKI Jakarta",
@@ -289,7 +290,7 @@ export function mountPortfolio({
       institution: "SMK VIII PGRI",
       degree: "Sekolah Menengah Kejuruan",
       degreeEn: "Vocational High School",
-      period: "2011 — 2014",
+      period: "2011 s.d. 2014",
       status: "Pendidikan Formal",
       statusEn: "Formal Education",
       location: "DKI Jakarta",
@@ -896,18 +897,18 @@ export function mountPortfolio({
           layerGlowRef.current.style.transform = `translate(-50%, -50%) translate3d(${(mouseX * 22).toFixed(2)}px, ${(s * 0.2 + mouseY * 18).toFixed(2)}px, 0)`;
         }
         if (layerPortraitRef.current) {
-          const portraitY = isDesktop ? s * 0.12 + mouseY * 5 : 0;
-          const portraitX = isDesktop ? mouseX * 7 : 0;
+          const portraitY = isDesktop ? mouseY * 4 : 0;
+          const portraitX = isDesktop ? mouseX * 6 : 0;
           layerPortraitRef.current.style.transform = `translate3d(${portraitX.toFixed(2)}px, ${portraitY.toFixed(2)}px, 0)`;
         }
         if (layerTagRef.current) {
-          const tagX = isDesktop ? mouseX * 5 : 0;
-          const tagY = isDesktop ? mouseY * 4 : 0;
+          const tagX = isDesktop ? mouseX * 4 : 0;
+          const tagY = isDesktop ? mouseY * 3 : 0;
           layerTagRef.current.style.transform = `translate3d(${tagX.toFixed(2)}px, ${tagY.toFixed(2)}px, 0)`;
         }
         if (layerTitleRef.current) {
-          const titleY = isDesktop ? s * -0.04 + mouseY * 6 : 0;
-          const titleX = isDesktop ? mouseX * 8 : 0;
+          const titleY = isDesktop ? mouseY * 5 : 0;
+          const titleX = isDesktop ? mouseX * 7 : 0;
           layerTitleRef.current.style.transform = `translate3d(${titleX.toFixed(2)}px, ${titleY.toFixed(2)}px, 0)`;
         }
       };
@@ -978,190 +979,157 @@ export function mountPortfolio({
 
         jsxs("div", {
           className:
-            "relative z-10 w-full max-w-6xl mx-auto flex-1 flex items-center px-4 sm:px-6 lg:px-8 my-auto py-4",
+            "relative z-10 w-full max-w-4xl mx-auto flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 my-auto py-4 text-center",
           children: [
+            // Centered Unobstructed Studio Portrait
             jsxs("div", {
+              ref: layerPortraitRef,
               className:
-                "w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center",
+                "hero-layer hero-portrait-box rounded-3xl border border-white/10 bg-[#05070B] shadow-2xl mx-auto",
               children: [
-                // Right on desktop, Top on mobile: Unobstructed Studio Portrait
+                jsx("img", {
+                  src: portraitUrl,
+                  alt: "Iqbal Maulana",
+                  className:
+                    "w-full h-full object-cover object-top filter grayscale contrast-[1.08] brightness-95",
+                  loading: "eager",
+                }),
                 jsx("div", {
                   className:
-                    "order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end",
+                    "absolute inset-0 bg-gradient-to-t from-[#05070B] via-transparent to-transparent opacity-80 pointer-events-none",
+                }),
+                jsx("div", {
+                  ref: layerTagRef,
+                  className: "hero-layer absolute z-20 pointer-events-none",
+                  style: { top: "0.75rem", right: "0.75rem" },
                   children: jsxs("div", {
-                    ref: layerPortraitRef,
                     className:
-                      "hero-layer hero-portrait-box rounded-3xl border border-white/10 bg-[#05070B] shadow-2xl",
+                      "flex items-center gap-1.5 bg-[#0B1018]/90 border border-[#38BDF8]/50 text-[#38BDF8] text-[9px] sm:text-[10px] font-mono font-semibold tracking-wider px-2 py-0.5 rounded-md shadow-lg backdrop-blur-md",
                     children: [
-                      jsx("img", {
-                        src: portraitUrl,
-                        alt: "Iqbal Maulana",
-                        className:
-                          "w-full h-full object-cover object-top filter grayscale contrast-[1.08] brightness-95",
-                        loading: "eager",
+                      jsx("span", {
+                        className: "w-1.5 h-1.5 rounded-full bg-emerald-400",
                       }),
-                      jsx("div", {
-                        className:
-                          "absolute inset-0 bg-gradient-to-t from-[#05070B] via-transparent to-transparent opacity-80 pointer-events-none",
-                      }),
-                      jsx("div", {
-                        ref: layerTagRef,
-                        className:
-                          "hero-layer absolute z-20 pointer-events-none",
-                        style: { top: "1rem", right: "1rem" },
-                        children: jsxs("div", {
-                          className:
-                            "flex items-center gap-1.5 bg-[#0B1018]/90 border border-[#38BDF8]/50 text-[#38BDF8] text-[10px] sm:text-[11px] font-mono font-semibold tracking-wider px-2.5 py-1 rounded-md shadow-lg backdrop-blur-md",
-                          children: [
-                            jsx("span", {
-                              className: "w-1.5 h-1.5 rounded-full bg-emerald-400",
-                            }),
-                            jsx("span", { children: "SYS.OPS // DEV" }),
-                          ],
-                        }),
-                      }),
+                      jsx("span", { children: "SYS.OPS // DEV" }),
                     ],
                   }),
                 }),
+              ],
+            }),
 
-                // Left on desktop, Below portrait on mobile: Clean Hero Typography & CTAs
+            // Centered Hero Typography & CTAs cleanly BELOW portrait
+            jsxs("div", {
+              ref: layerTitleRef,
+              className:
+                "hero-layer flex flex-col items-center text-center space-y-3.5 mt-5 sm:mt-6",
+              children: [
                 jsxs("div", {
-                  ref: layerTitleRef,
                   className:
-                    "hero-layer order-2 lg:order-1 lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-5",
+                    "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-mono-300",
                   children: [
+                    jsx("span", {
+                      className: "w-1.5 h-1.5 rounded-full bg-[#38BDF8]",
+                    }),
+                    jsx("span", {
+                      children:
+                        lang === "en"
+                          ? "DKI JAKARTA • SINCE 2019"
+                          : "DKI JAKARTA • SEJAK 2019",
+                    }),
+                  ],
+                }),
+
+                jsxs("h1", {
+                  className:
+                    "font-extrabold hero-centered-title select-none hero-title-drop",
+                  children: [
+                    jsx("span", {
+                      style: {
+                        backgroundImage:
+                          "linear-gradient(180deg, #FFFFFF 22%, #F8FAFC 45%, #CBD5E1 75%, #94A3B8 95%)",
+                        WebkitBackgroundClip: "text",
+                        backgroundClip: "text",
+                        WebkitTextFillColor: "transparent",
+                        color: "transparent",
+                      },
+                      children: lang === "en" ? "Hi, I'm Iqbal" : "Halo, saya Iqbal",
+                    }),
+                    jsx("span", {
+                      className:
+                        "inline-block bg-[#38BDF8] rounded-[3px] ml-2 glow-hero-accent",
+                      style: {
+                        width: "clamp(0.6rem, 1.2vw, 1.05rem)",
+                        height: "clamp(0.6rem, 1.2vw, 1.05rem)",
+                        verticalAlign: "baseline",
+                        marginBottom: "0.04em",
+                      },
+                    }),
+                  ],
+                }),
+
+                jsxs("div", {
+                  className: "space-y-2 max-w-2xl",
+                  children: [
+                    jsx("p", {
+                      className:
+                        "text-sm sm:text-base font-sans text-mono-200 tracking-tight leading-relaxed",
+                      children:
+                        lang === "en"
+                          ? "Iqbal Maulana | IT Support, Network Technician & Web/Mobile Application Developer."
+                          : "Iqbal Maulana | IT Support, Teknisi Jaringan & Pengembang Aplikasi Web serta Mobile.",
+                    }),
                     jsxs("div", {
                       className:
-                        "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-mono-300",
+                        "flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-mono text-white/50",
                       children: [
-                        jsx("span", {
-                          className: "w-1.5 h-1.5 rounded-full bg-[#38BDF8]",
-                        }),
+                        jsx("span", { children: "Universitas Asa Indonesia" }),
+                        jsx("span", { className: "text-white/20", children: "/" }),
                         jsx("span", {
                           children:
                             lang === "en"
-                              ? "DKI JAKARTA • SINCE 2019"
-                              : "DKI JAKARTA • SEJAK 2019",
+                              ? "4 Production Systems"
+                              : "4 Karya Produksi",
                         }),
-                      ],
-                    }),
-
-                    jsxs("h1", {
-                      className:
-                        "font-extrabold hero-split-title select-none hero-title-drop",
-                      children: [
+                        jsx("span", { className: "text-white/20", children: "/" }),
                         jsx("span", {
-                          className: "block",
-                          style: {
-                            backgroundImage:
-                              "linear-gradient(180deg, #FFFFFF 22%, #F8FAFC 45%, #CBD5E1 75%, #94A3B8 95%)",
-                            WebkitBackgroundClip: "text",
-                            backgroundClip: "text",
-                            WebkitTextFillColor: "transparent",
-                            color: "transparent",
-                          },
-                          children: lang === "en" ? "Hi, I'm" : "Halo, saya",
-                        }),
-                        jsxs("span", {
-                          className:
-                            "inline-flex items-baseline justify-center lg:justify-start mt-1",
-                          children: [
-                            jsx("span", {
-                              style: {
-                                backgroundImage:
-                                  "linear-gradient(180deg, #FFFFFF 22%, #F8FAFC 45%, #CBD5E1 75%, #94A3B8 95%)",
-                                WebkitBackgroundClip: "text",
-                                backgroundClip: "text",
-                                WebkitTextFillColor: "transparent",
-                                color: "transparent",
-                              },
-                              children: "Iqbal",
-                            }),
-                            jsx("span", {
-                              className:
-                                "inline-block bg-[#38BDF8] rounded-[3px] ml-2 glow-hero-accent",
-                              style: {
-                                width: "clamp(0.65rem, 1.25vw, 1.15rem)",
-                                height: "clamp(0.65rem, 1.25vw, 1.15rem)",
-                                marginBottom: "0.06em",
-                              },
-                            }),
-                          ],
+                          children: "MikroTik • Laravel • React Native",
                         }),
                       ],
                     }),
+                  ],
+                }),
 
-                    jsxs("div", {
-                      className: "space-y-2.5 max-w-xl",
+                jsxs("div", {
+                  className:
+                    "flex flex-wrap items-center justify-center gap-3 pt-1.5",
+                  children: [
+                    jsxs("button", {
+                      onClick: onOpenCV,
+                      "data-cursor": "RESUME",
+                      className:
+                        "flex items-center space-x-2 px-5 py-2.5 rounded-full bg-[#38BDF8] hover:bg-[#0EA5E9] text-[#05070B] text-xs font-mono font-bold tracking-wider transition-all shadow-lg shadow-[#38BDF8]/25 active:scale-95",
                       children: [
-                        jsx("p", {
-                          className:
-                            "text-sm sm:text-base font-sans text-mono-200 tracking-tight leading-relaxed",
+                        jsx(IconFileText, { className: "w-3.5 h-3.5" }),
+                        jsx("span", {
                           children:
                             lang === "en"
-                              ? "Iqbal Maulana — IT Support, Network Technician & Full-Stack Web/Mobile Application Developer."
-                              : "Iqbal Maulana — IT Support, Teknisi Jaringan & Pengembang Aplikasi Web serta Mobile.",
-                        }),
-                        jsxs("div", {
-                          className:
-                            "flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-[11px] font-mono text-white/50",
-                          children: [
-                            jsx("span", {
-                              children:
-                                lang === "en"
-                                  ? "Universitas Asa Indonesia"
-                                  : "Universitas Asa Indonesia",
-                            }),
-                            jsx("span", { className: "text-white/20", children: "/" }),
-                            jsx("span", {
-                              children:
-                                lang === "en"
-                                  ? "4 Production Systems"
-                                  : "4 Karya Produksi",
-                            }),
-                            jsx("span", { className: "text-white/20", children: "/" }),
-                            jsx("span", {
-                              children: "MikroTik • Laravel • React Native",
-                            }),
-                          ],
+                              ? "View Full CV (PDF)"
+                              : "Lihat CV Lengkap (PDF)",
                         }),
                       ],
                     }),
-
-                    jsxs("div", {
+                    jsxs("a", {
+                      href: "#projects",
+                      "data-cursor": "PROYEK",
                       className:
-                        "flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1",
+                        "flex items-center space-x-1.5 px-5 py-2.5 rounded-full bg-white/[0.07] hover:bg-white/15 border border-white/15 text-white text-xs font-mono tracking-wider transition-all active:scale-95 backdrop-blur-md",
                       children: [
-                        jsxs("button", {
-                          onClick: onOpenCV,
-                          "data-cursor": "RESUME",
-                          className:
-                            "flex items-center space-x-2 px-5 py-2.5 rounded-full bg-[#38BDF8] hover:bg-[#0EA5E9] text-[#05070B] text-xs font-mono font-bold tracking-wider transition-all shadow-lg shadow-[#38BDF8]/25 active:scale-95",
-                          children: [
-                            jsx(IconFileText, { className: "w-3.5 h-3.5" }),
-                            jsx("span", {
-                              children:
-                                lang === "en"
-                                  ? "View Full CV (PDF)"
-                                  : "Lihat CV Lengkap (PDF)",
-                            }),
-                          ],
+                        jsx("span", {
+                          children:
+                            lang === "en"
+                              ? "Explore Case Studies"
+                              : "Bukti Karya & Proyek",
                         }),
-                        jsxs("a", {
-                          href: "#projects",
-                          "data-cursor": "PROYEK",
-                          className:
-                            "flex items-center space-x-1.5 px-5 py-2.5 rounded-full bg-white/[0.07] hover:bg-white/15 border border-white/15 text-white text-xs font-mono tracking-wider transition-all active:scale-95 backdrop-blur-md",
-                          children: [
-                            jsx("span", {
-                              children:
-                                lang === "en"
-                                  ? "Explore Case Studies"
-                                  : "Bukti Karya & Proyek",
-                            }),
-                            jsx(IconChevronDown, { className: "w-3.5 h-3.5" }),
-                          ],
-                        }),
+                        jsx(IconChevronDown, { className: "w-3.5 h-3.5" }),
                       ],
                     }),
                   ],
@@ -1394,23 +1362,23 @@ export function mountPortfolio({
                 "parallax-inner-x whitespace-nowrap flex items-center justify-center gap-6 text-xs sm:text-sm font-mono tracking-[0.24em] uppercase text-white/45 select-none",
               children: [
                 "MIKROTIK",
-                "—",
+                "/",
                 "OPENWRT",
-                "—",
+                "/",
                 "CLOUDFLARE TUNNEL",
-                "—",
+                "/",
                 "LARAVEL",
-                "—",
+                "/",
                 "REACT.JS",
-                "—",
+                "/",
                 "REACT NATIVE",
-                "—",
+                "/",
                 "VIDEOTRON",
               ].map((t, i) =>
                 jsx(
                   "span",
                   {
-                    className: t === "—" ? "text-[#38BDF8]" : "",
+                    className: t === "/" ? "text-[#38BDF8]" : "",
                     children: t,
                   },
                   i
@@ -2419,7 +2387,7 @@ export function mountPortfolio({
                 children: [
                   lang === "en" ? "Client / Context: " : "Konteks / Instansi: ",
                   project.client,
-                  lang === "en" ? " — Role: " : " — Peran: ",
+                  lang === "en" ? " | Role: " : " | Peran: ",
                   project.role,
                 ],
               }),
@@ -3015,7 +2983,7 @@ export function mountPortfolio({
               "data-reveal": "",
               children: [
                 {
-                  val: "2019–Now",
+                  val: lang === "en" ? "Since 2019" : "Sejak 2019",
                   label: lang === "en" ? "Campus IT Support" : "IT Support Kampus",
                 },
                 {
@@ -3079,7 +3047,8 @@ export function mountPortfolio({
                                 jsx("span", {
                                   className:
                                     "text-xs font-mono text-[#38BDF8] font-bold",
-                                  children: exp.period,
+                                  children:
+                                    lang === "en" ? exp.periodEn : exp.period,
                                 }),
                                 jsx("span", {
                                   className:
@@ -3820,7 +3789,7 @@ CORE COMPETENCIES
 WORK EXPERIENCE
 ${EXPERIENCES.map(
   (exp) => `
-${exp.roleEn} — ${exp.organization} (${exp.period})
+${exp.roleEn} | ${exp.organization} (${exp.periodEn})
 Location: ${exp.location} • Sector: ${exp.typeEn}
 ${exp.highlightsEn.map((h) => `• ${h}`).join("\n")}
 `
@@ -3829,7 +3798,7 @@ ${exp.highlightsEn.map((h) => `• ${h}`).join("\n")}
 KEY PROJECTS
 ${PROJECTS.map(
   (p) => `
-${p.titleEn} (${p.year})
+${p.titleEn} (${p.yearEn || p.year})
 • Category: ${p.category} | Role: ${p.role}
 • Challenge: ${p.problemEn}
 • Solution: ${p.solutionEn}
@@ -3844,13 +3813,13 @@ ${p.url ? `• Link: ${p.url}` : ""}${
 EDUCATION
 ${EDUCATION.map(
   (ed) => `
-• ${ed.institution} — ${ed.degreeEn} (${ed.period}) [${ed.statusEn}]
+• ${ed.institution} | ${ed.degreeEn} (${ed.period}) [${ed.statusEn}]
 `
 ).join("\n")}
 
 LANGUAGES
 • Indonesian (Native)
-• English (Basic — Technical Documentation & Reading)
+• English (Basic: Technical Documentation & Reading)
         `.trim()
         : `
 ${PROFILE.name}
@@ -3870,7 +3839,7 @@ KOMPETENSI UTAMA
 PENGALAMAN KERJA
 ${EXPERIENCES.map(
   (exp) => `
-${exp.role} — ${exp.organization} (${exp.period})
+${exp.role} | ${exp.organization} (${exp.period})
 Lokasi: ${exp.location} • Sektor: ${exp.type}
 ${exp.highlights.map((h) => `• ${h}`).join("\n")}
 `
@@ -3894,7 +3863,7 @@ ${p.url ? `• Tautan: ${p.url}` : ""}${
 PENDIDIKAN
 ${EDUCATION.map(
   (ed) => `
-• ${ed.institution} — ${ed.degree} (${ed.period}) [${ed.status}]
+• ${ed.institution} | ${ed.degree} (${ed.period}) [${ed.status}]
 `
 ).join("\n")}
 
@@ -4137,14 +4106,18 @@ ${LANGUAGES.map((l) => `• ${l.name}: ${l.level}`).join("\n")}
                                 jsxs("span", {
                                   children: [
                                     isEn ? exp.roleEn : exp.role,
-                                    " — ",
+                                    " | ",
                                     exp.organization,
                                   ],
                                 }),
                                 jsxs("span", {
                                   className:
                                     "font-mono text-[10px] text-slate-600",
-                                  children: [exp.period, " | ", exp.location],
+                                  children: [
+                                    isEn ? exp.periodEn : exp.period,
+                                    " | ",
+                                    exp.location,
+                                  ],
                                 }),
                               ],
                             }),
@@ -4187,8 +4160,8 @@ ${LANGUAGES.map((l) => `• ${l.name}: ${l.level}`).join("\n")}
                               children: [
                                 isEn ? p.titleEn : p.title,
                                 " (",
-                                p.year,
-                                ") — ",
+                                isEn ? p.yearEn || p.year : p.year,
+                                ") | ",
                                 jsx("span", {
                                   className: "font-normal italic",
                                   children: p.category,
@@ -4287,7 +4260,7 @@ ${LANGUAGES.map((l) => `• ${l.name}: ${l.level}`).join("\n")}
                             jsxs("span", {
                               children: [
                                 jsx("strong", { children: ed.institution }),
-                                " — ",
+                                " | ",
                                 isEn ? ed.degreeEn : ed.degree,
                                 " (",
                                 isEn ? ed.statusEn : ed.status,
@@ -4316,8 +4289,8 @@ ${LANGUAGES.map((l) => `• ${l.name}: ${l.level}`).join("\n")}
                   jsx("p", {
                     className: "text-slate-700",
                     children: isEn
-                      ? "Indonesian (Native) • English (Basic — Reading Technical Documentation)"
-                      : "Bahasa Indonesia (Bahasa Ibu) • Bahasa Inggris (Dasar — Pemahaman Dokumentasi Teknis)",
+                      ? "Indonesian (Native) • English (Basic: Reading Technical Documentation)"
+                      : "Bahasa Indonesia (Bahasa Ibu) • Bahasa Inggris (Dasar: Pemahaman Dokumentasi Teknis)",
                   }),
                 ],
               }),
